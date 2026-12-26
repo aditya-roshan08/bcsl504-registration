@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SVIT CodeSprint 2026–27 | Registration Portal</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="validation.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header class="hero-header">
+      <p class="eyebrow">Department of Computer Science &amp; Engineering</p>
+      <h1>SVIT CodeSprint 2026–27</h1>
+      <p class="subtitle">Online Registration Portal &mdash; Hackathon &amp; Technical Workshop</p>
+    </header>
+
+    <main class="card">
+      <div id="errorSummary" class="error-summary" role="alert" aria-live="polite" hidden>
+        <strong>Please fix the following errors before submitting:</strong>
+        <ul id="errorList"></ul>
+      </div>
+
+      <form id="registrationForm" action="process.php" method="POST" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fullname">Full Name <span class="req">*</span></label>
+            <input type="text" id="fullname" name="fullname" placeholder="e.g., Aarav Sharma" autocomplete="name">
+          </div>
+
+          <div class="form-group">
+            <label for="usn">VTU USN <span class="req">*</span></label>
+            <input type="text" id="usn" name="usn" maxlength="10" placeholder="e.g., 1SV23CS001" autocomplete="off">
+            <small class="hint">10-character format: <code>1SV23CS001</code></small>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="e.g., aarav@svit.edu.in" autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label for="mobile">Mobile Number (10-digit) <span class="req">*</span></label>
+            <input type="tel" id="mobile" name="mobile" maxlength="10" placeholder="e.g., 9876543210" inputmode="numeric">
+          </div>
+
+          <div class="form-group">
+            <label for="department">Department / Branch <span class="req">*</span></label>
+            <select id="department" name="department">
+              <option value="">-- Select Department --</option>
+              <option value="CSE">Computer Science &amp; Engineering (CSE)</option>
+              <option value="ISE">Information Science &amp; Engineering (ISE)</option>
+              <option value="AIML">Artificial Intelligence &amp; ML (AIML)</option>
+              <option value="ECE">Electronics &amp; Communication (ECE)</option>
+              <option value="ME">Mechanical Engineering (ME)</option>
+              <option value="CV">Civil Engineering (CV)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="semester">Semester <span class="req">*</span></label>
+            <select id="semester" name="semester">
+              <option value="">-- Select Semester --</option>
+              <option value="1">1st Semester</option>
+              <option value="2">2nd Semester</option>
+              <option value="3">3rd Semester</option>
+              <option value="4">4th Semester</option>
+              <option value="5">5th Semester</option>
+              <option value="6">6th Semester</option>
+              <option value="7">7th Semester</option>
+              <option value="8">8th Semester</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="track">Competition Track <span class="req">*</span></label>
+            <select id="track" name="track">
+              <option value="">-- Select Competition Track --</option>
+              <option value="Full-Stack Web Engineering">Full-Stack Web Engineering</option>
+              <option value="Local AI & LLM Apps">Local AI &amp; LLM Apps</option>
+              <option value="Systems & Cloud Automation">Systems &amp; Cloud Automation</option>
+              <option value="Cybersecurity">Cybersecurity</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label class="group-label">Participation Mode <span class="req">*</span></label>
+            <div class="choice-row" id="modeGroup">
+              <label class="choice-item">
+                <input type="radio" name="mode" value="Individual" checked>
+                <span>Individual</span>
+              </label>
+              <label class="choice-item">
+                <input type="radio" name="mode" value="Team">
+                <span>Team (2&ndash;4 Members)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label class="group-label">Primary Tech Stack (select at least 1) <span class="req">*</span></label>
+            <div class="choice-row checkbox-grid" id="skillsGroup">
+              <label class="choice-item"><input type="checkbox" name="skills[]" value="HTML/CSS/JS"><span>HTML / CSS / JS</span></label>
+              <label class="choice-item"><input type="checkbox" name="skills[]" value="PHP & MySQL"><span>PHP &amp; MySQL</span></label>
+              <label class="choice-item"><input type="checkbox" name="skills[]" value="Python / AI"><span>Python / AI</span></label>
+              <label class="choice-item"><input type="checkbox" name="skills[]" value="React / Node.js"><span>React / Node.js</span></label>
+              <label class="choice-item"><input type="checkbox" name="skills[]" value="Docker / Cloud"><span>Docker / Cloud</span></label>
+              <label class="choice-item"><input type="checkbox" name="skills[]" value="Cybersecurity"><span>Cybersecurity</span></label>
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="idea">Brief Project Idea <span class="req">*</span></label>
+            <textarea id="idea" name="idea" rows="4" maxlength="250" placeholder="Describe the problem you plan to solve and your proposed approach (15–250 characters)..."></textarea>
+            <div class="char-counter"><span id="charCount">0</span> / 250 characters</div>
+          </div>
+
+          <div class="form-group full-width">
+            <label class="terms-label" for="terms">
+              <input type="checkbox" id="terms" name="terms" value="Accepted">
+              <span>I confirm that the above details are accurate and agree to follow the SVIT CodeSprint 2026&ndash;27 rules and code of conduct. <span class="req">*</span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Submit Registration</button>
+          <button type="reset" class="btn btn-secondary">Clear Form</button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="footer">
+      <p>VTU Web Technology Lab (BCSL504) &bull; Assignment 2 &bull; SVIT Dept. of CSE</p>
+    </footer>
+  </div>
+</body>
+</html>
